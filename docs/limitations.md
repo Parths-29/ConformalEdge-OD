@@ -32,9 +32,29 @@ It does not eliminate missed detections or establish driving safety. Matching th
 selection bias, class mismatch and domain shift affect the coverage claim. Miss rates are
 separate metrics. Formal coverage is not guaranteed by an empirical day/night comparison.
 
-## Current implementation
+## Calibration and metric scope
 
-Only the Phase 1 data preparation path and its synthetic logic tests are implemented.
-ONNX export, measured inference, matching, conformal calibration, C-mAP, ablations and Gradio
-remain unimplemented. The benchmark entry point raises `NotImplementedError` explicitly.
-There are no measured model numbers, figures, models, demo media or release tags.
+The primary image-block score controls simultaneous localization only for eligible images
+with matched common-class true positives under an exchangeability assumption. Images without
+matches do not contribute a localization score; they still contribute to missed-object counts.
+Object-weighted box coverage is a different empirical estimand. The direct max-score method
+differs from coordinate-wise Bonferroni implementations and must not be described as an exact
+replication of their margin sizes.
+
+C-mAP is evaluated on all cached mapped predictions down to confidence 0.001, while margins
+are calibrated on matched detections at 0.25. No coverage guarantee is asserted for the lower
+confidence AP population. Large margins can improve containment but lower IoU and C-mAP.
+Rectangles are evaluated before display clipping, so their reported area can extend outside
+the image. Small boxes can have very large relative area inflation.
+
+## Reproduction and deployment
+
+Exact numerical inference may vary with runtime/hardware. Latency varies with load, thermals
+and power settings; published timings describe one CPU run. A GTX 1650 is present on the
+development machine, but the comparison uses CPUExecutionProvider throughout and makes no
+GPU latency claim. FP16 names storage precision, with CPU FP32 promotion explicitly reported.
+
+The CPU Space package is deployable but publishing requires the user's Hugging Face account.
+No CODA demo imagery is redistributed. A GitHub Project board requires an additional account
+permission; exact setup commands are provided separately. YOLOv8s remains an unattempted
+stretch goal; it is not silently represented by the YOLOv8n measurements.

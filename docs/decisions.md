@@ -1,6 +1,7 @@
 # Decisions
 
-- Begin with Phase 1 and stop at every requested review checkpoint.
+- Phase 1 was reviewed; the user then explicitly authorized continuing all remaining phases
+  and reporting final results. Do not stop for intermediate review again.
 - Use the existing, empty `Parths-29/ConformalEdge-OD` repository and the requested Desktop folder.
 - New commits use Parth Sharma and the user's configured Git email. Do not rewrite others' history.
 - Pin only dependencies needed for the implemented phase. Pin and validate the ML stack in Phase 2;
@@ -24,7 +25,10 @@
   Snow is rare: report counts and avoid unsupported claims for that slice.
 - Tram is absent from the validation category list. Require four mapped target names to exist,
   and report absent common names explicitly. Preserve the source spelling `suitcace`.
-- C-mAP has no implemented definition yet. Verify the primary paper and CODS implementation
-  before Phase 4; do not relabel ordinary AP as C-mAP.
+- C-mAP follows the verified paper's joint IoU/full-containment condition, with 101-point AP.
+  Primary calibration uses max-directional scores and max over matched boxes per image,
+  rather than the paper's separate box-wise Bonferroni coordinates. Report this difference.
+  puncc's box-wise wrapper does not implement this cache-based image-block protocol, so the
+  finite order statistic and inflation are implemented directly; the library remains pinned/cited.
 - FP16 CPU execution support, INT8 compatibility, puncc fit, and dependency licensing remain to
   be investigated in their phases. Never imply FP16 is automatically faster on CPU.

@@ -1,0 +1,186 @@
+{
+  "fp16": {
+    "optimized_cpu_graph": {
+      "bytes": 6505690,
+      "initializer_types": {
+        "FLOAT": 1,
+        "FLOAT16": 131,
+        "INT64": 10
+      },
+      "operators": {
+        "Add": 8,
+        "Cast": 185,
+        "Concat": 19,
+        "Conv": 64,
+        "Div": 2,
+        "Exp": 1,
+        "MaxPool": 3,
+        "Mul": 58,
+        "ReduceMax": 1,
+        "ReduceSum": 1,
+        "Reshape": 5,
+        "Resize": 2,
+        "Sigmoid": 58,
+        "Split": 10,
+        "Sub": 3,
+        "Transpose": 1
+      },
+      "sha256": "75c6f387f53954f17473a2bbcfe99a807536fbdc201465c383866dbca5295255"
+    },
+    "precision_note": "FP16-weight/storage graph with FP32 external I/O. CPU execution may promote FP16 ops to FP32; optimized graph inventory is recorded. Not native FP16 latency.",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "source_graph": {
+      "bytes": 6453093,
+      "initializer_types": {
+        "FLOAT16": 127
+      },
+      "operators": {
+        "Add": 9,
+        "Cast": 8,
+        "Concat": 19,
+        "Constant": 22,
+        "Conv": 64,
+        "Div": 2,
+        "Gather": 1,
+        "MaxPool": 3,
+        "Mul": 60,
+        "Reshape": 5,
+        "Resize": 2,
+        "Shape": 1,
+        "Sigmoid": 58,
+        "Slice": 2,
+        "Softmax": 1,
+        "Split": 9,
+        "Sub": 2,
+        "Transpose": 1
+      },
+      "sha256": "2d70e8057d3b8efaa6010716e88c0b8a7e736e5fb3d2a3213177a449a472a591"
+    }
+  },
+  "fp32": {
+    "optimized_cpu_graph": {
+      "bytes": 12856394,
+      "initializer_types": {
+        "FLOAT": 132,
+        "INT64": 9
+      },
+      "operators": {
+        "Add": 8,
+        "Concat": 19,
+        "Conv": 64,
+        "Div": 1,
+        "MaxPool": 3,
+        "Mul": 1,
+        "QuickGelu": 57,
+        "ReorderInput": 59,
+        "ReorderOutput": 64,
+        "Reshape": 5,
+        "Resize": 2,
+        "Sigmoid": 1,
+        "Softmax": 1,
+        "Split": 10,
+        "Sub": 2,
+        "Transpose": 1
+      },
+      "sha256": "5416c115aea6f66198aa4816533ac0a82d3cfd6664198cb51a6e27b41faecc0e"
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "source_graph": {
+      "bytes": 12839585,
+      "initializer_types": {
+        "FLOAT": 127
+      },
+      "operators": {
+        "Add": 9,
+        "Concat": 19,
+        "Constant": 22,
+        "Conv": 64,
+        "Div": 2,
+        "Gather": 1,
+        "MaxPool": 3,
+        "Mul": 60,
+        "Reshape": 5,
+        "Resize": 2,
+        "Shape": 1,
+        "Sigmoid": 58,
+        "Slice": 2,
+        "Softmax": 1,
+        "Split": 9,
+        "Sub": 2,
+        "Transpose": 1
+      },
+      "sha256": "2fe94c83f6852986ccd2d31cd146b9928c6db5927bbf767d3534ebd90a7283d2"
+    }
+  },
+  "int8": {
+    "optimized_cpu_graph": {
+      "bytes": 3624522,
+      "initializer_types": {
+        "FLOAT": 242,
+        "INT32": 120,
+        "INT64": 12,
+        "INT8": 201,
+        "UINT8": 53
+      },
+      "operators": {
+        "Add": 8,
+        "Concat": 19,
+        "Conv": 57,
+        "DequantizeLinear": 314,
+        "Div": 1,
+        "MaxPool": 3,
+        "Mul": 58,
+        "QLinearConv": 7,
+        "QuantizeLinear": 119,
+        "ReorderInput": 1,
+        "ReorderOutput": 3,
+        "Reshape": 5,
+        "Resize": 2,
+        "Sigmoid": 58,
+        "Slice": 2,
+        "Softmax": 1,
+        "Split": 9,
+        "Sub": 2,
+        "Transpose": 14
+      },
+      "sha256": "4826ec224144267ceef8b98a9fb65cb253f2e1e316fdde63abec255dd536aa70"
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "source_graph": {
+      "bytes": 3601138,
+      "initializer_types": {
+        "FLOAT": 250,
+        "INT32": 126,
+        "INT8": 251
+      },
+      "operators": {
+        "Add": 9,
+        "Concat": 19,
+        "Constant": 22,
+        "Conv": 64,
+        "DequantizeLinear": 250,
+        "Div": 2,
+        "Gather": 1,
+        "MaxPool": 3,
+        "Mul": 60,
+        "QuantizeLinear": 123,
+        "Reshape": 5,
+        "Resize": 2,
+        "Shape": 1,
+        "Sigmoid": 58,
+        "Slice": 2,
+        "Softmax": 1,
+        "Split": 9,
+        "Sub": 2,
+        "Transpose": 1
+      },
+      "sha256": "90d833d4acf965eba1fcb4c15c7a0c50efc4e60e8e23fc45310213e8bb6d883c"
+    }
+  }
+}

@@ -1,4 +1,15 @@
 seed: 42
+model: yolov8n
+image_size: 640
+opset: 17
+ort_threads: 4
+ap_confidence: 0.001
+detection_confidence: 0.25
+nms_iou: 0.7
+max_detections: 300
+match_iou: 0.5
+latency_warmup: 10
+calibration_unit: image
 dataset: CODA2022-validation
 expected_images: 4884
 download_id: 12JxBdidDFppFMg8mJXsOCpxfotSGRDyO

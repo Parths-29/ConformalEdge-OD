@@ -9,7 +9,7 @@ An open-source benchmark investigating how ONNX quantization changes the localiz
 coverage of YOLOv8 on autonomous-driving corner cases, and whether split conformal
 recalibration recovers the requested matched-box coverage.
 
-**Status: Phase 1 prepared and locally verified; awaiting checkpoint review.**
+**Status: full pipeline implemented; real benchmark execution and demo validation in progress.**
 This repository is being built in six review-gated phases. It is not yet a completed benchmark.
 Demo GIF: TBD after the real inference application is implemented; see [recording plan](docs/demo.md).
 

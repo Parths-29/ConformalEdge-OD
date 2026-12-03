@@ -4,13 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conformal-edge-od"
-version = "0.0.1"
+version = "0.1.0"
 description = "Quantization and conformal localization on CODA2022 corner cases"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Parth Sharma"}]
-dependencies = ["PyYAML==6.0.2", "gdown==5.2.0"]
+dependencies = [
+  "PyYAML==6.0.2", "gdown==5.2.0", "numpy==1.26.4", "scipy==1.15.3",
+  "torch==2.7.1", "torchvision==0.22.1", "ultralytics==8.3.163",
+  "onnx==1.18.0", "onnxruntime==1.22.0", "onnxconverter-common==1.16.0",
+  "protobuf==5.29.5", "opencv-python==4.11.0.86", "Pillow==11.2.1",
+  "pandas==2.2.3", "pyarrow==20.0.0", "matplotlib==3.10.3",
+  "gradio==6.33.0", "puncc==0.9.3", "scikit-learn==1.6.1", "pycocotools==2.0.10",
+]
 
 [project.optional-dependencies]
 dev = ["pytest==8.3.5", "ruff==0.11.13"]
@@ -27,3 +34,7 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Generated Markdown tables/prose require long source string lines.
+"src/conformal_edge/reporting.py" = ["E501"]
