@@ -1,0 +1,110 @@
+{
+  "absent_common_categories": [
+    "tram"
+  ],
+  "annotation_sha256": "b52a09ed30c40ee5c3d817dc936030ad3b474a7c9001c2ce79ab3ecf1d4e3919",
+  "annotations": 40835,
+  "cross_split_content_overlap": 0,
+  "declared_categories": 29,
+  "deduplication": {
+    "duplicate_groups": 18,
+    "duplicate_groups_with_conflicting_domains": 10,
+    "duplicate_images_excluded": 18,
+    "policy": "lowest image ID per SHA-256 before stratification",
+    "unique_images": 4866
+  },
+  "eligible_domain_counts": {
+    "dawn&dusk/clear": 161,
+    "dawn&dusk/overcast": 57,
+    "dawn&dusk/rainy": 18,
+    "dawn&dusk/snowy": 3,
+    "daytime/clear": 2167,
+    "daytime/overcast": 1163,
+    "daytime/rainy": 195,
+    "daytime/snowy": 5,
+    "night/clear": 718,
+    "night/overcast": 284,
+    "night/rainy": 88,
+    "night/snowy": 7
+  },
+  "filename_overlap": 0,
+  "full_domain_counts": {
+    "dawn&dusk/clear": 161,
+    "dawn&dusk/overcast": 57,
+    "dawn&dusk/rainy": 18,
+    "dawn&dusk/snowy": 3,
+    "daytime/clear": 2170,
+    "daytime/overcast": 1170,
+    "daytime/rainy": 195,
+    "daytime/snowy": 5,
+    "night/clear": 724,
+    "night/overcast": 286,
+    "night/rainy": 88,
+    "night/snowy": 7
+  },
+  "id_overlap": 0,
+  "images": 4884,
+  "observed_categories": 29,
+  "raw_period_values": [
+    "dawn&dusk",
+    "daytime",
+    "night"
+  ],
+  "raw_weather_values": [
+    "clear",
+    "overcast",
+    "rainy",
+    "snowy"
+  ],
+  "seed": 42,
+  "splits": {
+    "conformal_calibration": {
+      "domains": {
+        "dawn&dusk/clear": 16,
+        "dawn&dusk/overcast": 6,
+        "dawn&dusk/rainy": 2,
+        "daytime/clear": 223,
+        "daytime/overcast": 119,
+        "daytime/rainy": 20,
+        "daytime/snowy": 1,
+        "night/clear": 74,
+        "night/overcast": 29,
+        "night/rainy": 9,
+        "night/snowy": 1
+      },
+      "size": 500
+    },
+    "ptq_calibration": {
+      "domains": {
+        "dawn&dusk/clear": 7,
+        "dawn&dusk/overcast": 2,
+        "dawn&dusk/rainy": 1,
+        "daytime/clear": 89,
+        "daytime/overcast": 48,
+        "daytime/rainy": 8,
+        "night/clear": 29,
+        "night/overcast": 12,
+        "night/rainy": 4
+      },
+      "size": 200
+    },
+    "test": {
+      "domains": {
+        "dawn&dusk/clear": 50,
+        "dawn&dusk/overcast": 18,
+        "dawn&dusk/rainy": 5,
+        "dawn&dusk/snowy": 1,
+        "daytime/clear": 668,
+        "daytime/overcast": 359,
+        "daytime/rainy": 60,
+        "daytime/snowy": 1,
+        "night/clear": 221,
+        "night/overcast": 88,
+        "night/rainy": 27,
+        "night/snowy": 2
+      },
+      "size": 1500
+    }
+  },
+  "status": "prepared"
+}

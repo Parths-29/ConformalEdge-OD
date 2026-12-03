@@ -1,0 +1,30 @@
+# Decisions
+
+- Begin with Phase 1 and stop at every requested review checkpoint.
+- Use the existing, empty `Parths-29/ConformalEdge-OD` repository and the requested Desktop folder.
+- New commits use Parth Sharma and the user's configured Git email. Do not rewrite others' history.
+- Pin only dependencies needed for the implemented phase. Pin and validate the ML stack in Phase 2;
+  it is deliberately not installed or claimed ready in Phase 1.
+- Use direct deterministic split logic, with joint period/weather strata and largest remainders.
+  Allocate in config order from the remaining pool, with seed 42 and sorted input IDs.
+  Rare strata can have zero members in a small split; publish aggregate counts rather than invent tags.
+- Demand the official validation release's expected image count and verify every referenced file.
+  Record annotation/config hashes. Split IDs remain local, and selected image bytes are hashed to
+  reject content overlap across splits. Scene-level grouping is a separate limitation.
+- The official release has byte-identical frames with different IDs. Hash all images before
+  splitting and keep the lowest image ID per hash. Record excluded counts and any conflicting
+  domain tags. Stratify the unique pool and verify exact sizes and zero content overlap.
+- Read IDs from the actual category list. Match only four semantically defensible common classes.
+  Evaluate unmapped common classes separately from novel classes. YOLO indices are not COCO IDs.
+- Keep dataset files and copied annotations out of Git. MIT covers original code; CODA's terms
+  apply separately to data and derived outputs. Recheck permissions before distributing demo media.
+- The actual annotation uses daytime/night/dawn&dusk and clear/overcast/rainy/snowy,
+  unlike the website's simplified examples. Preserve raw labels for stratification.
+  Define day=daytime, keep twilight separate; adverse=rainy+snowy, overcast separate.
+  Snow is rare: report counts and avoid unsupported claims for that slice.
+- Tram is absent from the validation category list. Require four mapped target names to exist,
+  and report absent common names explicitly. Preserve the source spelling `suitcace`.
+- C-mAP has no implemented definition yet. Verify the primary paper and CODS implementation
+  before Phase 4; do not relabel ordinary AP as C-mAP.
+- FP16 CPU execution support, INT8 compatibility, puncc fit, and dependency licensing remain to
+  be investigated in their phases. Never imply FP16 is automatically faster on CPU.

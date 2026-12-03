@@ -1,0 +1,26 @@
+seed: 42
+dataset: CODA2022-validation
+expected_images: 4884
+download_id: 12JxBdidDFppFMg8mJXsOCpxfotSGRDyO
+split_sizes:
+  ptq_calibration: 200
+  conformal_calibration: 500
+  test: 1500
+alpha_grid: [0.10, 0.20, 0.30]
+period_values: [daytime, night, 'dawn&dusk']
+weather_values: [clear, overcast, rainy, snowy]
+slice_groups:
+  day: [daytime]
+  night: [night]
+  twilight: ['dawn&dusk']
+  clear: [clear]
+  adverse: [rainy, snowy]
+  overcast: [overcast]
+# Candidate semantics only. IDs are resolved from the actual categories at runtime.
+# COCO IDs use the dataset's 1-based category IDs, not YOLO's 0-based class indices.
+common_names: [pedestrian, cyclist, car, truck, tram, tricycle, bus]
+class_map:
+  person: {coco_category_id: 1, yolo_class_index: 0, coda_name: pedestrian}
+  car: {coco_category_id: 3, yolo_class_index: 2, coda_name: car}
+  bus: {coco_category_id: 6, yolo_class_index: 5, coda_name: bus}
+  truck: {coco_category_id: 8, yolo_class_index: 7, coda_name: truck}
