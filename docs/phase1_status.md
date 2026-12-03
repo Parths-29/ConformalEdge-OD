@@ -1,5 +1,8 @@
 # Phase 1 checkpoint: ready for review
 
+Historical checkpoint. The user subsequently authorized all remaining phases; see
+[the full phase report](phases.md) for the current implementation state.
+
 Project owner: Parth Sharma (@Parths-29). Local project:
 `C:/Users/Admin/Desktop/ConformalEdge-OD`.
 
@@ -84,7 +87,9 @@ NotImplementedError: Benchmark not implemented: Phase 1 review is required befor
 No model results have been measured.
 ```
 
-That explicit `NotImplementedError` is the only stub. Model tables remain TBD. No v0.1.0 tag exists.
+At that checkpoint, the explicit `NotImplementedError` was the only stub, model tables were
+TBD, and no release tag existed. These historical limitations were resolved in later phases;
+see the current phase report.
 
 ## GitHub setup
 

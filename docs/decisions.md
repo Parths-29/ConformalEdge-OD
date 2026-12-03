@@ -30,5 +30,9 @@
   rather than the paper's separate box-wise Bonferroni coordinates. Report this difference.
   puncc's box-wise wrapper does not implement this cache-based image-block protocol, so the
   finite order statistic and inflation are implemented directly; the library remains pinned/cited.
-- FP16 CPU execution support, INT8 compatibility, puncc fit, and dependency licensing remain to
-  be investigated in their phases. Never imply FP16 is automatically faster on CPU.
+- CPU execution was audited: FP16 Conv operands are promoted to FLOAT, and static INT8 QDQ
+  uses mixed integer/float kernels. Preserve the graph inventories and make no native-FP16
+  or all-INT8 CPU arithmetic claim. Upstream model licensing is documented separately.
+- Use a dedicated common-image latency subset and balanced order rounds after observing
+  run-to-run timing variability. Retain cache timings locally and publish per-round summaries;
+  do not select a favorable single pass.

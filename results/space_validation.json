@@ -1,0 +1,8 @@
+{
+  "packaged_source_import": "passed",
+  "real_int8_upload_inference": "passed",
+  "no_dataset_or_original_pt_weights_bundled": true,
+  "model_checksums_match": true,
+  "upstream_license_and_coda_credit_included": true,
+  "publication": "not published; upload package to a user-owned Gradio CPU Space"
+}

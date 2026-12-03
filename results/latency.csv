@@ -1,0 +1,4 @@
+precision,samples,unique_images,rounds,batch,threads,provider,inference_p50_ms,inference_p95_ms,pipeline_p50_ms,pipeline_p95_ms
+fp16,300,100,3,1,4,CPUExecutionProvider,238.67095,332.220445,256.6725,354.621415
+fp32,300,100,3,1,4,CPUExecutionProvider,188.9909,258.69843,206.03635,280.49974
+int8,300,100,3,1,4,CPUExecutionProvider,260.12465,383.99519,279.30805,410.396295

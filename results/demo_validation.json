@@ -1,0 +1,126 @@
+{
+  "interface": "Gradio /detect local API",
+  "cases": [
+    {
+      "precision": "fp32",
+      "method": "additive",
+      "alpha": 0.1,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp32",
+      "method": "additive",
+      "alpha": 0.3,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp32",
+      "method": "multiplicative",
+      "alpha": 0.1,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp32",
+      "method": "multiplicative",
+      "alpha": 0.3,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp16",
+      "method": "additive",
+      "alpha": 0.1,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp16",
+      "method": "additive",
+      "alpha": 0.3,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp16",
+      "method": "multiplicative",
+      "alpha": 0.1,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "fp16",
+      "method": "multiplicative",
+      "alpha": 0.3,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "int8",
+      "method": "additive",
+      "alpha": 0.1,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "int8",
+      "method": "additive",
+      "alpha": 0.3,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "int8",
+      "method": "multiplicative",
+      "alpha": 0.1,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "precision": "int8",
+      "method": "multiplicative",
+      "alpha": 0.3,
+      "output_size": [
+        1355,
+        720
+      ],
+      "passed": true
+    }
+  ],
+  "ui_browser_check": "Blocked: computer-use policy could not verify Chrome URL"
+}

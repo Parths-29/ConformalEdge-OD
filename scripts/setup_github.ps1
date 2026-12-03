@@ -29,12 +29,13 @@ foreach ($expectedStatus in @('Todo', 'In Progress', 'Done')) {
     if (-not ($statusField.options | Where-Object { ($_.name -replace '\s', '') -eq
         ($expectedStatus -replace '\s', '') })) { throw "Missing status: $expectedStatus" }
 }
-$issues = Invoke-GhJson -Arguments @('issue', 'list', '--repo', $repoName, '--state', 'open',
-    '--json', 'number,title,url', '--limit', '100')
+$issues = Invoke-GhJson -Arguments @('issue', 'list', '--repo', $repoName, '--state', 'all',
+    '--json', 'number,title,url,state', '--limit', '100')
 foreach ($issue in ($issues | Where-Object title -Match '^Phase [1-6]:')) {
     $item = Invoke-GhJson -Arguments @('project', 'item-add', [string]$board.number,
         '--owner', $ownerName, '--url', $issue.url, '--format', 'json')
-    $targetStatus = if ($issue.title -like 'Phase 1:*') { 'InProgress' } else { 'Todo' }
+    $targetStatus = if ($issue.state -eq 'CLOSED') { 'Done' } elseif (
+        $issue.title -like 'Phase 1:*') { 'InProgress' } else { 'Todo' }
     $option = $statusField.options | Where-Object { ($_.name -replace '\s', '') -eq $targetStatus }
     & gh project item-edit --id $item.id --project-id $board.id --field-id $statusField.id `
         --single-select-option-id $option.id

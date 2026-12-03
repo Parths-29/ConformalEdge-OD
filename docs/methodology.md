@@ -31,8 +31,12 @@ FP16 operations to FP32. Inspect both source and optimized graphs, report the pr
 make no native-FP16 CPU speed claim. GPU hardware presence alone does not establish a supported
 GPU execution environment. Main results use CPU exclusively for a consistent comparison.
 
-Latency is measured after ten warm-up passes across all test images, batch one and four
-intra-op threads. Record model-only p50/p95 and preprocessing/model/NMS pipeline p50/p95.
+The primary latency comparison uses the same seeded sample of 100 test images per precision.
+Rotate a seeded initial order over balanced rounds so each precision appears in every run
+position. For the three primary graphs this gives 300 observations per precision, with ten
+warm-up passes per session, batch one and four intra-op threads. Sessions run sequentially.
+Record model-only p50/p95 and preprocessing/model/NMS pipeline p50/p95; publish round summaries.
+The complete cache pass also retains per-image timings across all test images as diagnostics.
 Disk access and RGB decode occur outside these timers. Quantization is not timed as inference.
 Background load, thermals and power settings are uncontrolled hardware limitations.
 

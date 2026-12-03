@@ -7,6 +7,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import subprocess
 import sys
 from pathlib import Path
 
@@ -48,8 +49,15 @@ def main():
         action="store_true",
         help="Also measure the explicitly excluded Detect-head INT8 variant",
     )
+    parser.add_argument(
+        "--remeasure-latency",
+        action="store_true",
+        help="Remeasure the dedicated shared-image CPU latency pass",
+    )
     args = parser.parse_args()
     config, provenance, splits, truth, mapping = load_data()
+    if config["model"] != "yolov8n":
+        raise ValueError("This benchmark implements YOLOv8n; refuse a silent model substitution")
     directory = ROOT / "artifacts/models"
     directory.mkdir(parents=True, exist_ok=True)
     config_fingerprint = {
@@ -99,6 +107,12 @@ def main():
             meta = json.loads(cache_path.with_suffix(".json").read_text())
             if meta["identity"]["config"] != config:
                 raise ValueError("Cache config changed; regenerate predictions")
+            if meta["identity"]["annotation_sha256"] != provenance["annotation_sha256"]:
+                raise ValueError("Cache annotation identity changed; regenerate predictions")
+            if meta["identity"]["image_ids"] != sorted(split_by_id):
+                raise ValueError("Cache split membership changed; regenerate predictions")
+            if model.exists() and meta["identity"]["model_sha256"] != sha256_file(model):
+                raise ValueError("Cache model identity changed; regenerate predictions")
             if sha256_file(cache_path) != meta["parquet_sha256"]:
                 raise ValueError("Prediction cache checksum mismatch")
             caches[name], cache_meta[name] = pq.read_table(cache_path).to_pylist(), meta
@@ -131,6 +145,7 @@ def main():
         print("INT8 lost >10 mAP points: measuring Detect-head exclusion diagnostic", flush=True)
         model = export_int8(models["fp32"], directory, ptq_paths, config, True)
         name = "int8_head_excluded"
+        models[name] = model
         caches[name], cache_meta[name] = cache_predictions(
             model,
             name,
@@ -152,6 +167,21 @@ def main():
     print("Raw common-class mAP@0.5: " + json.dumps(raw_ap), flush=True)
     if args.stage == "cache":
         return 0
+    from conformal_edge.latency import measure_latency
+
+    latency = measure_latency(
+        models,
+        [by_id[i] for i in splits["test"]],
+        image_root,
+        config,
+        provenance,
+        ROOT,
+        allow_compute=args.stage != "evaluate",
+        force=args.remeasure_latency,
+    )
+    for name, measured in latency.items():
+        for key in ("inference_p50_ms", "inference_p95_ms", "pipeline_p50_ms", "pipeline_p95_ms"):
+            cache_meta[name][key] = measured[key]
     environment = {
         "platform": platform.platform(),
         "processor": platform.processor(),
@@ -181,6 +211,16 @@ def main():
         "config_sha256": sha256_file(ROOT / "configs/coda_eval.yaml"),
         "note": "CPU-only comparison; GPU detected separately but no GPU latency claim",
     }
+    try:
+        environment["gpu_inventory"] = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
+            text=True,
+            timeout=5,
+        ).strip()
+    except (FileNotFoundError, subprocess.SubprocessError):
+        environment["gpu_inventory"] = "Not available"
+    if (directory / "weights.json").exists():
+        environment["pretrained_weights"] = json.loads((directory / "weights.json").read_text())
     write_json(ROOT / "results/environment.json", environment)
     from conformal_edge.evaluation import evaluate_all
     from conformal_edge.reporting import build_report

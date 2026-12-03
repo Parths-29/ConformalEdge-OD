@@ -334,7 +334,12 @@ def evaluate_all(caches, cache_meta, raw_ap, truth, mapping, config, root):
         "conformal": pd.DataFrame(conformal_rows),
         "slices": pd.DataFrame(slice_rows),
         "ap_per_class": pd.DataFrame(ap_rows),
-        "misses": pd.concat(miss_rows, ignore_index=True),
+        "misses": pd.concat(miss_rows, ignore_index=True)
+        .groupby(
+            ["precision", "category_id", "category", "group", "period", "weather"],
+            as_index=False,
+        )[["gt_count", "miss_count"]]
+        .sum(),
         "transfer_ablation": pd.DataFrame(ablation_rows),
         "extra_inflation": pd.DataFrame(extra_rows),
     }

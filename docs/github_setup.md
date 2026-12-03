@@ -26,6 +26,9 @@ powershell -ExecutionPolicy Bypass -File scripts/setup_github.ps1
 ```
 
 The script reuses an existing roadmap if present, links the phase issues and uses the
-default Todo / In Progress / Done status field. Phase 1 stays In Progress until review.
+default Todo / In Progress / Done status field. Closed phase issues are marked Done.
 Use the project's layout menu to choose **Board** and group by **Status**; GitHub CLI
 does not currently expose layout mutation. Do not publish a version tag before Phases 1–5 finish.
+
+A browser fallback was attempted during final implementation. Computer-use policy could not
+verify Chrome's current URL, so browser control was stopped. It did not create the Project.

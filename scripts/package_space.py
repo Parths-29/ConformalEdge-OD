@@ -45,7 +45,10 @@ def main():
         "# ConformalEdge-OD — Parth Sharma\n"
         "Original code: MIT. YOLOv8 weights: upstream Ultralytics AGPL-3.0.\n"
         "No CODA images/annotations are included. Upload independently permitted images.\n"
-        "Project source: https://github.com/Parths-29/ConformalEdge-OD\n",
+        "Project source: https://github.com/Parths-29/ConformalEdge-OD\n"
+        "Calibration scores are derived from CODA2022 for matched-common localization.\n"
+        "CODA dataset and credit: https://coda-dataset.github.io/\n"
+        "Dataset/derived-output terms: https://coda-dataset.github.io/about.html\n",
         encoding="utf-8",
     )
     print(f"CPU Space package created: {args.output.resolve()}")

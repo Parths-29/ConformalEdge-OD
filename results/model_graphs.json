@@ -2,6 +2,13 @@
   "fp16": {
     "optimized_cpu_graph": {
       "bytes": 6505690,
+      "cast_targets": {
+        "FLOAT": 154,
+        "FLOAT16": 31
+      },
+      "floating_conv_weight_operand_types": {
+        "FLOAT": 64
+      },
       "initializer_types": {
         "FLOAT": 1,
         "FLOAT16": 131,
@@ -33,6 +40,13 @@
     ],
     "source_graph": {
       "bytes": 6453093,
+      "cast_targets": {
+        "FLOAT": 5,
+        "FLOAT16": 3
+      },
+      "floating_conv_weight_operand_types": {
+        "FLOAT16": 64
+      },
       "initializer_types": {
         "FLOAT16": 127
       },
@@ -62,6 +76,10 @@
   "fp32": {
     "optimized_cpu_graph": {
       "bytes": 12856394,
+      "cast_targets": {},
+      "floating_conv_weight_operand_types": {
+        "FLOAT": 64
+      },
       "initializer_types": {
         "FLOAT": 132,
         "INT64": 9
@@ -84,13 +102,17 @@
         "Sub": 2,
         "Transpose": 1
       },
-      "sha256": "5416c115aea6f66198aa4816533ac0a82d3cfd6664198cb51a6e27b41faecc0e"
+      "sha256": "02108c705ce3ec93cb017d2df56193b606c25edf98fea7b09bd615c1f0010ac1"
     },
     "providers": [
       "CPUExecutionProvider"
     ],
     "source_graph": {
       "bytes": 12839585,
+      "cast_targets": {},
+      "floating_conv_weight_operand_types": {
+        "FLOAT": 64
+      },
       "initializer_types": {
         "FLOAT": 127
       },
@@ -119,6 +141,10 @@
   "int8": {
     "optimized_cpu_graph": {
       "bytes": 3624522,
+      "cast_targets": {},
+      "floating_conv_weight_operand_types": {
+        "FLOAT": 57
+      },
       "initializer_types": {
         "FLOAT": 242,
         "INT32": 120,
@@ -154,6 +180,10 @@
     ],
     "source_graph": {
       "bytes": 3601138,
+      "cast_targets": {},
+      "floating_conv_weight_operand_types": {
+        "FLOAT": 64
+      },
       "initializer_types": {
         "FLOAT": 250,
         "INT32": 126,

@@ -1,0 +1,32 @@
+{
+  "annotation_sha256": "b52a09ed30c40ee5c3d817dc936030ad3b474a7c9001c2ce79ab3ecf1d4e3919",
+  "batch": 1,
+  "config_sha256": "bfca85b21455e583f1b3939fec8b9de6df9c1ad86a1b8e649e98447fe7079ef2",
+  "cpu_brand": "AMD Ryzen 5 3550H with Radeon Vega Mobile Gfx",
+  "gpu_inventory": "NVIDIA GeForce GTX 1650, 4096 MiB, 621.40",
+  "note": "CPU-only comparison; GPU detected separately but no GPU latency claim",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "pretrained_weights": {
+    "license": "upstream Ultralytics AGPL-3.0",
+    "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt"
+  },
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "provider": "CPUExecutionProvider",
+  "python": "3.11.9",
+  "split_manifest_sha256": "066c67d9e60934ea5fdd53234a682c690813849682189ca9f4b434276d5b4292",
+  "threads": 4,
+  "versions": {
+    "gradio": "6.33.0",
+    "numpy": "1.26.4",
+    "onnx": "1.18.0",
+    "onnxconverter-common": "1.16.0",
+    "onnxruntime": "1.22.0",
+    "pandas": "2.2.3",
+    "puncc": "0.9.3",
+    "pyarrow": "20.0.0",
+    "scipy": "1.15.3",
+    "torch": "2.7.1",
+    "ultralytics": "8.3.163"
+  }
+}

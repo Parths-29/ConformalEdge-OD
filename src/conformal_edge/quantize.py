@@ -19,6 +19,8 @@ from onnxruntime.quantization.shape_inference import quant_pre_process
 from conformal_edge.data import sha256_file, write_json
 from conformal_edge.detector import create_session, preprocess, read_rgb
 
+WEIGHTS_SHA256 = "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+
 
 class ImageReader(CalibrationDataReader):
     def __init__(self, paths, input_name, image_size):
@@ -41,6 +43,9 @@ class ImageReader(CalibrationDataReader):
 def export_fp32(directory: Path, config: dict) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "yolov8n_fp32.onnx"
+    weights = directory / "yolov8n.pt"
+    if weights.exists() and sha256_file(weights) != WEIGHTS_SHA256:
+        raise ValueError("Pretrained weights differ from the pinned official asset checksum")
     if path.exists():
         return path
     os.environ["YOLO_CONFIG_DIR"] = str(directory / "ultralytics")
@@ -50,7 +55,6 @@ def export_fp32(directory: Path, config: dict) -> Path:
 
     torch.set_num_threads(config["ort_threads"])
 
-    weights = directory / "yolov8n.pt"
     if not weights.exists():
         import requests
 
@@ -58,6 +62,8 @@ def export_fp32(directory: Path, config: dict) -> Path:
         response = requests.get(url, timeout=60)
         response.raise_for_status()
         weights.write_bytes(response.content)
+    if sha256_file(weights) != WEIGHTS_SHA256:
+        raise ValueError("Official weight download checksum mismatch; refusing changed weights")
     model = YOLO(str(weights))
     exported = Path(
         model.export(
@@ -142,10 +148,28 @@ def export_int8(
 
 def graph_inventory(path: Path) -> dict:
     graph = onnx.load(path)
+    types = {item.name: item.data_type for item in graph.graph.initializer}
+    cast_targets = Counter()
+    for node in graph.graph.node:
+        if node.op_type == "Cast":
+            target = next(attr.i for attr in node.attribute if attr.name == "to")
+            cast_targets[onnx.TensorProto.DataType.Name(target)] += 1
+            for name in node.output:
+                types[name] = target
+        elif node.op_type == "DequantizeLinear":
+            for name in node.output:
+                types[name] = onnx.TensorProto.FLOAT
+    conv_weights = Counter(
+        onnx.TensorProto.DataType.Name(types.get(node.input[1], 0))
+        for node in graph.graph.node
+        if node.op_type == "Conv"
+    )
     return {
         "sha256": sha256_file(path),
         "bytes": path.stat().st_size,
         "operators": dict(Counter(node.op_type for node in graph.graph.node)),
+        "cast_targets": dict(cast_targets),
+        "floating_conv_weight_operand_types": dict(conv_weights),
         "initializer_types": dict(
             Counter(
                 onnx.TensorProto.DataType.Name(item.data_type) for item in graph.graph.initializer

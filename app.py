@@ -71,23 +71,25 @@ def predict(upload, local_id, precision="int8", method="additive", alpha=0.1):
     else:
         raise gr.Error("Upload an image or enter an available local CODA image ID.")
     boxes, scores, classes = detector(precision).predict(rgb)
-    keep = (scores >= config["detection_confidence"]) & np.isin(classes, [0, 2, 5, 7])
-    boxes, scores = boxes[keep], scores[keep]
+    keep = scores >= config["detection_confidence"]
+    boxes, classes = boxes[keep], classes[keep]
+    common_boxes = boxes[np.isin(classes, [0, 2, 5, 7])]
     scores_cal = calibration["models"][precision][method]["scores"]
     margin = finite_quantile(scores_cal, float(alpha))
-    adjusted = inflate(boxes, margin, method)
+    adjusted = inflate(common_boxes, margin, method)
     image = Image.fromarray(rgb)
     draw = ImageDraw.Draw(image)
     for ann in ground_truth:
         x, y, width, height = ann["bbox"]
         draw_box(draw, [x, y, x + width, y + height], "#ef4444", 3, image.size)
-    for raw, expanded in zip(boxes, adjusted):
+    for expanded in adjusted:
         draw_box(draw, expanded, "#18ad69", 3, image.size)
+    for raw in boxes:
         draw_box(draw, raw, "#2685ff", 2, image.size)
     return image, (
         f"{source}\n{precision.upper()} CPU | {method} | alpha={alpha:.2f} | margin={margin:.4g}\n"
-        f"{len(boxes)} mapped-common detections at confidence >= "
-        f"{config['detection_confidence']}.\n"
+        f"{len(boxes)} raw detections at confidence >= {config['detection_confidence']}; "
+        f"{len(common_boxes)} mapped-common boxes receive margins.\n"
         "Red: available ground truth, blue: raw, green: conformal.\n"
         "Margins were calibrated on CODA matched true positives. "
         "They do not recover missed objects "
