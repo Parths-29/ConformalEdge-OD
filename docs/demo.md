@@ -6,7 +6,8 @@ After the benchmark has produced real models and calibration scores:
 python app.py
 ```
 
-Open the local URL printed by Gradio. Choose a local CODA image ID or upload an image,
+The app opens on a project landing page with recorded INT8 benchmark metrics. Use the
+“Try the live detector” link to jump to the workbench. Choose a local CODA image ID or upload an image,
 select FP32 / FP16 / static INT8, choose additive / multiplicative margins and adjust alpha.
 The button and controls execute the selected ONNX model on CPU. Red boxes are available
 ground truth, blue boxes are actual detector outputs, green boxes are calibrated margins.

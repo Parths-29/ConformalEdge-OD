@@ -38,3 +38,5 @@ select = ["E", "F", "I"]
 [tool.ruff.lint.per-file-ignores]
 # Generated Markdown tables/prose require long source string lines.
 "src/conformal_edge/reporting.py" = ["E501"]
+# Inline CSS and semantic HTML in the app contain intentionally long style/content lines.
+"app.py" = ["E501"]
