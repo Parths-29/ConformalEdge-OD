@@ -103,9 +103,7 @@ def benchmark_snapshot():
     path = ROOT / "results/summary.csv"
     if path.exists():
         with path.open(newline="", encoding="utf-8") as stream:
-            row = next(
-                (r for r in csv.DictReader(stream) if r["precision"] == "int8"), None
-            )
+            row = next((r for r in csv.DictReader(stream) if r["precision"] == "int8"), None)
         if row:
             return row
     return None
@@ -172,7 +170,9 @@ def build_app():
         )
         with gr.Row():
             upload = gr.Image(label="01 — Input image", type="numpy")
-            result = gr.Image(label="02 — Red ground truth · Blue raw · Green conformal", type="pil")
+            result = gr.Image(
+                label="02 — Red ground truth · Blue raw · Green conformal", type="pil"
+            )
         local_id = gr.Textbox(
             label="Local CODA image ID (used when no upload is selected)", value="1"
         )
