@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">How to read ConformalEdge-OD boxes</title>
+  <desc id="desc">An abstract street-scene illustration explains red ground truth, blue detector predictions, and green conformal localization bounds. It is not a model output.</desc>
+  <rect width="1400" height="620" fill="#f3f2ed"/>
+  <g fill="#11110f" font-family="Arial, sans-serif">
+    <text x="70" y="78" font-size="18" letter-spacing="3">CONFORMALEDGE—OD / VISUAL KEY</text>
+    <text x="70" y="148" font-size="48" font-weight="700" letter-spacing="-2">Three boxes. Three different meanings.</text>
+    <text x="70" y="187" font-size="18" fill="#55554f">Conceptual illustration only — not a detector prediction or benchmark image.</text>
+  </g>
+  <rect x="70" y="225" width="780" height="325" fill="#d9d8d1"/>
+  <path d="M70 410h780v140H70z" fill="#34342f"/>
+  <path d="M70 478h780" stroke="#f3f2ed" stroke-width="7" stroke-dasharray="35 28"/>
+  <rect x="361" y="320" width="225" height="115" fill="#d6ff3f" stroke="#11110f" stroke-width="4"/>
+  <path d="M395 320l40-42h103l43 42" fill="#d6ff3f" stroke="#11110f" stroke-width="4"/>
+  <circle cx="415" cy="439" r="22" fill="#11110f"/><circle cx="535" cy="439" r="22" fill="#11110f"/>
+  <rect x="337" y="299" width="282" height="171" fill="none" stroke="#23a36b" stroke-width="7"/>
+  <rect x="374" y="315" width="214" height="137" fill="none" stroke="#2878ef" stroke-width="7"/>
+  <rect x="387" y="329" width="193" height="122" fill="none" stroke="#e54f45" stroke-width="7"/>
+  <g font-family="Arial, sans-serif" fill="#11110f">
+    <text x="900" y="270" font-size="22" font-weight="700">RED / GROUND TRUTH</text>
+    <text x="900" y="300" font-size="17" fill="#55554f">The dataset’s reference box, when available.</text>
+    <text x="900" y="365" font-size="22" font-weight="700">BLUE / RAW DETECTION</text>
+    <text x="900" y="395" font-size="17" fill="#55554f">The box produced by the selected detector.</text>
+    <text x="900" y="460" font-size="22" font-weight="700">GREEN / CALIBRATED BOUND</text>
+    <text x="900" y="490" font-size="17" fill="#55554f">A wider region expressing localization uncertainty.</text>
+    <text x="900" y="540" font-size="15" fill="#55554f">Green does not recover objects the detector missed.</text>
+  </g>
+  <g fill="none" stroke-width="7"><path d="M865 262h22" stroke="#e54f45"/><path d="M865 357h22" stroke="#2878ef"/><path d="M865 452h22" stroke="#23a36b"/></g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 1500 940" role="img" aria-labelledby="title desc">
+  <title id="title">ConformalEdge-OD measured benchmark overview</title>
+  <desc id="desc">Measured YOLOv8n precision comparison on CODA2022. INT8 has slightly lower mAP, similar matched-box coverage, greater average box inflation, and higher CPU p50 latency than FP32 in this run.</desc>
+  <rect width="1500" height="940" fill="#f3f2ed"/>
+  <g font-family="Arial, sans-serif" fill="#11110f">
+    <text x="72" y="72" font-size="17" letter-spacing="3">CONFORMALEDGE—OD / MEASURED RESULTS</text>
+    <text x="72" y="142" font-size="52" font-weight="700" letter-spacing="-2">Quantization has a measurable trade-off.</text>
+    <text x="72" y="185" font-size="18" fill="#55554f">YOLOv8n · CODA2022 validation · CPU · batch one · recorded project run</text>
+
+    <text x="72" y="258" font-size="20" font-weight="700">RAW DETECTION / mAP@0.5 (%)</text>
+    <text x="72" y="290" font-size="15" fill="#55554f">Higher is better; COCO-mapped common classes.</text>
+    <line x1="72" y1="452" x2="700" y2="452" stroke="#11110f" stroke-width="2"/>
+    <rect x="160" y="334" width="118" height="118" fill="#11110f"/>
+    <rect x="352" y="334" width="118" height="118" fill="#8b8b82"/>
+    <rect x="544" y="339" width="118" height="113" fill="#d6ff3f" stroke="#11110f" stroke-width="2"/>
+    <text x="160" y="319" font-size="21" font-weight="700">32.96</text>
+    <text x="352" y="319" font-size="21" font-weight="700">32.97</text>
+    <text x="544" y="324" font-size="21" font-weight="700">31.75</text>
+    <text x="182" y="482" font-size="17">FP32</text><text x="374" y="482" font-size="17">FP16</text><text x="571" y="482" font-size="17">INT8</text>
+
+    <text x="790" y="258" font-size="20" font-weight="700">LOCALIZATION / α = 0.10</text>
+    <text x="790" y="290" font-size="15" fill="#55554f">Matched-box coverage and mean area inflation.</text>
+    <text x="790" y="342" font-size="16">Matched-box coverage</text>
+    <text x="790" y="380" font-size="15">FP32</text><rect x="860" y="359" width="450" height="27" fill="#11110f"/><text x="1322" y="380" font-size="16" font-weight="700">96.15%</text>
+    <text x="790" y="423" font-size="15">FP16</text><rect x="860" y="402" width="450" height="27" fill="#8b8b82"/><text x="1322" y="423" font-size="16" font-weight="700">96.15%</text>
+    <text x="790" y="466" font-size="15">INT8</text><rect x="860" y="445" width="451" height="27" fill="#d6ff3f" stroke="#11110f"/><text x="1322" y="466" font-size="16" font-weight="700">96.33%</text>
+    <text x="790" y="526" font-size="16">Mean area inflation</text>
+    <text x="790" y="565" font-size="15">FP32</text><text x="860" y="565" font-size="20" font-weight="700">516.52%</text>
+    <text x="1010" y="565" font-size="15">FP16</text><text x="1080" y="565" font-size="20" font-weight="700">516.50%</text>
+    <text x="1230" y="565" font-size="15">INT8</text><text x="1290" y="565" font-size="20" font-weight="700">527.43%</text>
+
+    <rect x="72" y="635" width="1356" height="2" fill="#11110f"/>
+    <text x="72" y="692" font-size="16" letter-spacing="2">INT8 VS FP32 IN THIS RUN</text>
+    <text x="72" y="764" font-size="52" font-weight="700" letter-spacing="-2">+37.64%</text>
+    <text x="72" y="799" font-size="17" fill="#55554f">CPU model p50 latency</text>
+    <text x="520" y="764" font-size="52" font-weight="700" letter-spacing="-2">−1.22 pp</text>
+    <text x="520" y="799" font-size="17" fill="#55554f">mAP@0.5 change</text>
+    <text x="1000" y="764" font-size="52" font-weight="700" letter-spacing="-2">+0.18 pp</text>
+    <text x="1000" y="799" font-size="17" fill="#55554f">matched-box coverage change</text>
+
+    <rect x="72" y="850" width="1356" height="48" fill="#11110f"/>
+    <text x="92" y="880" font-size="14" fill="#f3f2ed">Caveat: localization bounds apply to matched detections; missed objects remain missed. Observed metrics do not establish driving safety.</text>
+  </g>
+</svg>

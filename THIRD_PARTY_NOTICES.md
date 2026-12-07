@@ -5,7 +5,11 @@ This does not relicense external datasets, papers, libraries or model weights.
 
 - CODA is subject to its [noncommercial dataset terms](https://coda-dataset.github.io/about.html),
   including restrictions on dataset redistribution and terms for derived outputs. No dataset
-  images or original annotations are committed. Published research aggregates cite CODA.
+  images or original annotations are committed. The published benchmark tables, CSV aggregates,
+  and figures are abstract results derived from CODA; they are shared for non-commercial use
+  under CC BY-NC-SA 4.0, with attribution to Li et al., ECCV 2022 and the
+  [CODA dataset](https://coda-dataset.github.io/). Adaptations of those derived results must
+  retain the same attribution and share-alike terms. The dataset terms apply to these results.
 - Ultralytics source and official YOLOv8 weights have [upstream licensing terms](https://www.ultralytics.com/license),
   including AGPL-3.0 and enterprise options. Exported/quantized weights are derived model artifacts;
   using an MIT wrapper does not remove upstream model obligations. They remain local by default.

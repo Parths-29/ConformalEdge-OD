@@ -44,6 +44,21 @@ These are observations, not evidence of driving safety. Quantization need not ca
 See [full results](docs/results.md), [methodology](docs/methodology.md),
 [class mapping](docs/class_mapping.md), [provenance](results/environment.json), and [phase report](docs/phases.md).
 
+### Result visuals
+
+These figures are abstract charts from the recorded evaluation; they contain no CODA frames.
+The [system-design diagram](docs/system-design.md) maps the complete data, model, calibration,
+evaluation and demo flow. The [box color key](results/figures/detection-legend.svg) is an
+illustration only, not a detector output.
+
+![Measured benchmark overview](results/figures/results-overview.svg)
+![Landing page and workbench layout preview](docs/assets/ui-layout-preview.svg)
+
+![Matched localization coverage across requested levels and margin methods](results/figures/coverage.png)
+![Margin transfer and box area inflation](results/figures/transfer_inflation.png)
+![Coverage by domain slice](results/figures/domain_drift.png)
+![Illustrative legend for ground truth, raw boxes and calibrated bounds](results/figures/detection-legend.svg)
+
 ![Coverage](results/figures/coverage.png)
 ![Margin transfer and inflation](results/figures/transfer_inflation.png)
 ![Domain drift](results/figures/domain_drift.png)
@@ -74,6 +89,7 @@ Choose an uploaded image or a local dataset image, precision, additive/multiplic
 The app runs actual ONNX inference: red ground truth when available, blue raw boxes, green conformal boxes.
 The UI explains that missed detections stay missed. [Hugging Face CPU deployment and GIF instructions](docs/demo.md).
 Demo GIF: not distributed because the CODA terms restrict redistribution; record with permitted media.
+The demo interface has no bundled dataset imagery. UI screenshots are in [docs/ui-gallery.md](docs/ui-gallery.md).
 
 ## Validation
 
